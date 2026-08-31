@@ -1,71 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>CGPA Analyzer</title>
-
+    <title>SGPA & CGPA Analyzer</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
-
-    <!-- ================= HEADER ================= -->
-
-    <header class="header">
-
-        <div class="logo">
-            🎓 <span>CGPA Analyzer</span>
-        </div>
-
-        <div class="header-buttons">
-            <button id="themeBtn">🌙</button>
-            <button id="printBtn">🖨️ Print</button>
-        </div>
-
+    <header>
+        <div class="logo">🎓 CGPA Analyzer</div>
+        <button id="darkModeBtn">🌙</button>
     </header>
-
-
-    <!-- ================= MAIN ================= -->
-
-    <main class="container">
-
-        <!-- Student Information -->
-
-        <section class="card">
-
-            <div class="section-title">
-                <h2>Student Information</h2>
-            </div>
-
-            <div class="form-grid">
-
-                <div class="input-group">
+    <main>
+        <section class="welcome">
+            <h1>SGPA & CGPA Analyzer</h1>
+            <p>Calculate your semester SGPA and overall CGPA easily.</p>
+        </section>
+        <section class="box">
+            <h2>Student Details</h2>
+            <div class="form">
+                <div>
                     <label>Student Name</label>
-                    <input
-                        type="text"
-                        id="studentName"
-                        placeholder="Enter student name">
+                    <input type="text" id="studentName" placeholder="Enter your name">
                 </div>
-
-                <div class="input-group">
+                <div>
                     <label>Roll Number</label>
-                    <input
-                        type="text"
-                        id="rollNumber"
-                        placeholder="Enter roll number">
+                    <input type="text" id="rollNumber" placeholder="Enter roll number">
                 </div>
-
-                <div class="input-group">
+                <div>
                     <label>Current Semester</label>
-
                     <select id="semester">
-
                         <option value="1">Semester 1</option>
                         <option value="2">Semester 2</option>
                         <option value="3">Semester 3</option>
@@ -74,321 +38,98 @@
                         <option value="6">Semester 6</option>
                         <option value="7">Semester 7</option>
                         <option value="8">Semester 8</option>
-
                     </select>
-
                 </div>
-
             </div>
-
         </section>
-
-
-        <!-- ================= PREVIOUS SEMESTER ================= -->
-
-        <section class="card">
-
-            <h2>Previous Semester Details</h2>
-
-            <div class="form-grid">
-
-                <div class="input-group">
-
+        <section class="box">
+            <h2>Previous Semester</h2>
+            <div class="form">
+                <div>
                     <label>Previous SGPA</label>
-
-                    <input
-                        type="number"
-                        id="previousSGPA"
-                        min="0"
-                        max="10"
-                        step="0.01"
-                        placeholder="Example: 7.50">
-
+                    <input type="number" id="previousSGPA" min="0" max="10" step="0.01" placeholder="Example: 7.50">
                 </div>
-
-                <div class="input-group">
-
-                    <label>Previous Total Credits</label>
-
-                    <input
-                        type="number"
-                        id="previousCredits"
-                        min="0"
-                        placeholder="Example: 20">
-
+                <div>
+                    <label>Previous Credits</label>
+                    <input type="number" id="previousCredits" min="0" placeholder="Example: 20">
                 </div>
-
             </div>
-
         </section>
-
-
-        <!-- ================= COURSE SECTION ================= -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <h2>Current Semester Courses</h2>
-
-                <button
-                    class="primary-btn"
-                    id="addCourseBtn">
-
-                    + Add Course
-
-                </button>
-
+        <section class="box">
+            <div class="title-row">
+                <h2>Current Semester Subjects</h2>
+                <button class="add-btn" id="addSubjectBtn">+ Add Subject</button>
             </div>
-
-            <div id="courseContainer"></div>
-
+            <div id="subjects"></div>
         </section>
-
-
-        <!-- ================= CALCULATE ================= -->
-
-        <div class="calculate-area">
-
-            <button
-                class="calculate-btn"
-                id="calculateBtn">
-
-                Calculate SGPA & CGPA
-
-            </button>
-
-        </div>
-
-
-        <!-- ================= DASHBOARD ================= -->
-
-        <section class="dashboard">
-
-            <div class="stat-card">
-
-                <span>Previous SGPA</span>
-
-                <strong id="previousDisplay">
-                    0.00
-                </strong>
-
+        <button class="calculate-btn" id="calculateBtn">Calculate SGPA & CGPA</button>
+        <section class="result-cards">
+            <div class="result-card">
+                <p>Previous SGPA</p>
+                <h2 id="oldSGPA">0.00</h2>
             </div>
-
-
-            <div class="stat-card">
-
-                <span>Current SGPA</span>
-
-                <strong id="currentSGPA">
-                    0.00
-                </strong>
-
+            <div class="result-card">
+                <p>Current SGPA</p>
+                <h2 id="newSGPA">0.00</h2>
             </div>
-
-
-            <div class="stat-card highlight">
-
-                <span>Overall CGPA</span>
-
-                <strong id="overallCGPA">
-                    0.00
-                </strong>
-
+            <div class="result-card main-result">
+                <p>Overall CGPA</p>
+                <h2 id="cgpa">0.00</h2>
             </div>
-
-
-            <div class="stat-card">
-
-                <span>Percentage</span>
-
-                <strong id="percentage">
-                    0%
-                </strong>
-
+            <div class="result-card">
+                <p>Percentage</p>
+                <h2 id="percentage">0%</h2>
             </div>
-
         </section>
-
-
-        <!-- ================= RESULT ================= -->
-
-        <section class="card">
-
+        <section class="box">
             <h2>Current Semester Result</h2>
-
             <div class="table-container">
-
                 <table>
-
                     <thead>
-
                         <tr>
-
-                            <th>Course</th>
+                            <th>Subject</th>
                             <th>Marks</th>
                             <th>Credits</th>
                             <th>Grade</th>
                             <th>Grade Point</th>
-
                         </tr>
-
                     </thead>
-
-                    <tbody id="resultTable">
-
-                    </tbody>
-
+                    <tbody id="resultTable"></tbody>
                 </table>
-
             </div>
-
         </section>
-
-
-        <!-- ================= ANALYSIS ================= -->
-
-        <section class="analysis-grid">
-
-            <div class="card">
-
-                <h2>📊 Performance Analysis</h2>
-
-                <div
-                    id="performanceBox"
-                    class="performance-box">
-
-                    <h3 id="performance">
-                        No analysis yet
-                    </h3>
-
-                    <p id="performanceMessage">
-                        Calculate your result to see analysis.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="card">
-
-                <h2>📈 SGPA Comparison</h2>
-
-                <canvas id="sgpaChart"></canvas>
-
-            </div>
-
+        <section class="box">
+            <h2>📊 Performance Analysis</h2>
+            <div id="analysis" class="analysis">Calculate your result to see your performance.</div>
         </section>
-
-
-        <!-- ================= GRADE ANALYSIS ================= -->
-
-        <section class="analysis-grid">
-
-            <div class="card">
-
-                <h2>🏆 Grade Distribution</h2>
-
-                <canvas id="gradeChart"></canvas>
-
+        <section class="box">
+            <h2>🎯 Target CGPA</h2>
+            <div class="target">
+                <input type="number" id="targetCGPA" min="0" max="10" step="0.01" placeholder="Enter target CGPA">
+                <button id="targetBtn">Check Target</button>
             </div>
-
-
-            <div class="card">
-
-                <h2>🎯 Target CGPA</h2>
-
-                <div class="target-section">
-
-                    <div class="input-group">
-
-                        <label>Target CGPA</label>
-
-                        <input
-                            type="number"
-                            id="targetCGPA"
-                            min="0"
-                            max="10"
-                            step="0.01"
-                            placeholder="Example: 8.5">
-
-                    </div>
-
-                    <button
-                        class="primary-btn"
-                        id="targetBtn">
-
-                        Check Target
-
-                    </button>
-
-                    <p id="targetResult"></p>
-
-                </div>
-
-            </div>
-
+            <p id="targetResult"></p>
         </section>
-
-
-        <!-- ================= SEMESTER HISTORY ================= -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <h2>📚 Semester History</h2>
-
-                <button
-                    class="secondary-btn"
-                    id="clearHistoryBtn">
-
-                    Clear History
-
-                </button>
-
-            </div>
-
+        <section class="box">
+            <h2>📚 Semester History</h2>
             <div class="table-container">
-
                 <table>
-
                     <thead>
-
                         <tr>
                             <th>Semester</th>
                             <th>SGPA</th>
                             <th>Credits</th>
                         </tr>
-
                     </thead>
-
-                    <tbody id="historyTable">
-
-                    </tbody>
-
+                    <tbody id="historyTable"></tbody>
                 </table>
-
             </div>
-
+            <button class="clear-btn" id="clearBtn">Clear History</button>
         </section>
-
-
     </main>
-
-
     <footer>
-
-        <p>
-            © 2026 CGPA Analyzer | Student Academic Management System
-        </p>
-
+        <p>© 2026 SGPA & CGPA Analyzer</p>
     </footer>
-
-
     <script src="script.js"></script>
-
 </body>
-
 </html>
