@@ -1,0 +1,432 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #111827;
+    --background: #f3f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --border: #e5e7eb;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+    background: var(--dark);
+    color: white;
+
+    padding: 18px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.header-buttons button {
+    background: #374151;
+    color: white;
+
+    border: none;
+    padding: 10px 14px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 30px auto;
+}
+
+
+/* ================= CARD ================= */
+
+.card {
+    background: var(--card);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+
+/* ================= FORM ================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+}
+
+
+/* ================= BUTTONS ================= */
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.secondary-btn {
+    background: #6b7280;
+    color: white;
+
+    border: none;
+
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+
+/* ================= SECTION HEADER ================= */
+
+.section-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* ================= COURSE ================= */
+
+.course-row {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr auto;
+
+    gap: 12px;
+
+    align-items: end;
+
+    margin-bottom: 12px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+}
+
+.remove-btn {
+    background: #dc2626;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+
+/* ================= CALCULATE ================= */
+
+.calculate-area {
+    text-align: center;
+
+    margin: 25px 0;
+}
+
+.calculate-btn {
+    background: #16a34a;
+
+    color: white;
+
+    border: none;
+
+    padding: 15px 35px;
+
+    border-radius: 8px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.stat-card span {
+    display: block;
+
+    color: #6b7280;
+
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    font-size: 32px;
+
+    color: var(--primary);
+}
+
+.highlight {
+    border-top: 5px solid var(--primary);
+}
+
+
+/* ================= TABLE ================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px;
+
+    text-align: center;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--dark);
+
+    color: white;
+}
+
+
+/* ================= ANALYSIS ================= */
+
+.analysis-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 20px;
+}
+
+.performance-box {
+    padding: 25px;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+}
+
+.performance-box h3 {
+    margin-bottom: 10px;
+}
+
+.good {
+    color: #16a34a;
+}
+
+.bad {
+    color: #dc2626;
+}
+
+.neutral {
+    color: #d97706;
+}
+
+
+/* ================= TARGET ================= */
+
+.target-section {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+#targetResult {
+    font-weight: bold;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: var(--dark);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 40px;
+}
+
+
+/* ================= DARK MODE ================= */
+
+.dark {
+    --background: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --border: #334155;
+}
+
+.dark .course-row {
+    background: #334155;
+}
+
+.dark input,
+.dark select {
+    background: #1e293b;
+    color: white;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 900px) {
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .course-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .form-grid,
+    .dashboard,
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-row {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .container {
+        width: 95%;
+    }
+}
